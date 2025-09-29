@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Laravel API Full Smoke",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "laravel-api-full-smoke-collection"
+  },
+  "item": [
+    {
+      "name": "Auth - Get User",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": { "raw": "{{base_url}}/user", "host": ["{{base_url}}"], "path": ["user"] }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": [
+          "pm.test('status is 200', () => pm.response.code === 200);",
+          "var json = pm.response.json();",
+          "pm.environment.set('meId', json.data && json.data.user ? json.data.user.id : '');"
+        ], "type": "text/javascript" } }
+      ]
+    },
+
+    {
+      "name": "Products - List",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Accept", "value": "application/json" } ],
+        "url": { "raw": "{{base_url}}/products?per_page=5", "host": ["{{base_url}}"], "path": ["products"], "query": [{"key":"per_page","value":"5"}] }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": [
+          "pm.test('status is 200', () => pm.response.code === 200);",
+          "let j=pm.response.json();",
+          "if (j.data && j.data.data && j.data.data.length) pm.environment.set('productId', j.data.data[0].id);"
+        ], "type": "text/javascript" } }
+      ]
+    },
+
+    {
+      "name": "Categories - List",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Accept", "value": "application/json" } ],
+        "url": { "raw": "{{base_url}}/categories", "host": ["{{base_url}}"], "path": ["categories"] }
+      }
+    },
+
+    {
+      "name": "News - Create (admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Tin test API\",\n  \"excerpt\": \"Tom tat\",\n  \"content\": \"Noi dung\",\n  \"image\": \"\",\n  \"category\": \"xu-hướng\",\n  \"is_featured\": false,\n  \"is_published\": true\n}" },
+        "url": { "raw": "{{base_url}}/news", "host": ["{{base_url}}"], "path": ["news"] }
+      },
+      "event": [
+        { "listen": "test", "script": { "exec": [
+          "pm.test('status 200/201', ()=>[200,201].includes(pm.response.code));",
+          "let j=pm.response.json(); if(j.data&&j.data.id){ pm.environment.set('newsId', j.data.id); }"
+        ], "type": "text/javascript" } }
+      ]
+    },
+    {
+      "name": "News - Update (admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Tin test API (sua)\",\n  \"is_published\": true\n}" },
+        "url": { "raw": "{{base_url}}/news/{{newsId}}", "host": ["{{base_url}}"], "path": ["news","{{newsId}}"] }
+      }
+    },
+    {
+      "name": "News - Delete (admin)",
+      "request": {
+        "method": "DELETE",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/news/{{newsId}}", "host": ["{{base_url}}"], "path": ["news","{{newsId}}"] }
+      }
+    },
+
+    {
+      "name": "FAQ - Create (admin)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"question\": \"FAQ test?\",\n  \"answer\": \"2-5 ngay\",\n  \"sort_order\": 999,\n  \"is_visible\": true\n}" },
+        "url": { "raw": "{{base_url}}/faqs", "host": ["{{base_url}}"], "path": ["faqs"] }
+      },
+      "event": [ { "listen": "test", "script": { "exec": [
+        "let j=pm.response.json(); if(j.data&&j.data.id){ pm.environment.set('faqId', j.data.id);}"
+      ], "type": "text/javascript" } } ]
+    },
+    { "name": "FAQ - Update (admin)", "request": { "method": "PUT", "header": [ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"} ], "body": {"mode":"raw","raw":"{\n  \"answer\": \"3-7 ngay\"\n}"}, "url": {"raw":"{{base_url}}/faqs/{{faqId}}","host":["{{base_url}}"],"path":["faqs","{{faqId}}"] } } },
+    { "name": "FAQ - Delete (admin)", "request": { "method": "DELETE", "header": [ {"key":"Authorization","value":"Bearer {{token}}"} ], "url": {"raw":"{{base_url}}/faqs/{{faqId}}","host":["{{base_url}}"],"path":["faqs","{{faqId}}"] } } },
+
+    { "name": "Category - Create (admin)", "request": { "method":"POST", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"Danh muc test API\"\n}"}, "url": {"raw":"{{base_url}}/categories","host":["{{base_url}}"],"path":["categories"]} }, "event":[{"listen":"test","script":{"exec":["let j=pm.response.json(); if(j.data&&j.data.id){ pm.environment.set('categoryId', j.data.id);} "],"type":"text/javascript"}}] },
+    { "name": "Category - Update (admin)", "request": { "method":"PUT", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"Danh muc test API (sua)\"\n}"}, "url": {"raw":"{{base_url}}/categories/{{categoryId}}","host":["{{base_url}}"],"path":["categories","{{categoryId}}"]} } },
+    { "name": "Category - Delete (admin)", "request": { "method":"DELETE", "header":[ {"key":"Authorization","value":"Bearer {{token}}"}], "url": {"raw":"{{base_url}}/categories/{{categoryId}}","host":["{{base_url}}"],"path":["categories","{{categoryId}}"]} } },
+
+    { "name": "Cart - Add", "request": { "method":"POST", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"} ], "body": {"mode":"raw","raw":"{\n  \"product_id\": {{productId}},\n  \"quantity\": 1\n}"}, "url": {"raw":"{{base_url}}/cart/add","host":["{{base_url}}"],"path":["cart","add"]} }, "event":[{"listen":"test","script":{"exec":["let j=pm.response.json();","if(j.data && j.data.cart_item){ pm.environment.set('cartItemId', j.data.cart_item.id);} "],"type":"text/javascript"}}] },
+    { "name": "Cart - Get", "request": { "method":"GET", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/cart","host":["{{base_url}}"],"path":["cart"]} }, "event":[{"listen":"test","script":{"exec":["let j = pm.response.json();","let items = [];","if (j.data){ if (j.data.cart && j.data.cart.items) items = j.data.cart.items; else if (j.data.items) items = j.data.items; }","if (items && items.length){ pm.environment.set('cartItemId', items[items.length-1].id); }"],"type":"text/javascript"}}] },
+    { "name": "Cart - Select Items", "request": { "method":"POST", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"} ], "body": {"mode":"raw","raw":"{\n  \"selected_items\": [{{cartItemId}}]\n}"}, "url": {"raw":"{{base_url}}/cart/select-items","host":["{{base_url}}"],"path":["cart","select-items"]} } , "event":[{"listen":"prerequest","script":{"exec":["if(!pm.environment.get('cartItemId')){","  pm.sendRequest({ url: pm.environment.get('base_url') + '/cart', method: 'GET', header: { 'Authorization': 'Bearer ' + pm.environment.get('token'), 'Accept':'application/json' }}, function (err, res) {","    if(!err && res && res.json){ var jr = res.json(); var items = []; if(jr.data){ if(jr.data.cart && jr.data.cart.items) items = jr.data.cart.items; else if(jr.data.items) items = jr.data.items; } if(items && items.length){ pm.environment.set('cartItemId', items[items.length-1].id); } }","  });","}"],"type":"text/javascript"}},{"listen":"test","script":{"exec":["pm.test('select-items OK', function(){ pm.expect([200,201]).to.include(pm.response.code); });"],"type":"text/javascript"}}] },
+
+    { "name": "Checkout - Create Order (momo)", "request": { "method":"POST", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"} ], "body": {"mode":"raw","raw":"{\n  \"shipping_name\": \"Nguyen Van A\",\n  \"shipping_phone\": \"0123456789\",\n  \"shipping_address\": \"So 123, duong ABC\",\n  \"shipping_province_id\": 1,\n  \"shipping_province_name\": \"Ha Noi\",\n  \"shipping_district_id\": 1,\n  \"shipping_district_name\": \"Cau Giay\",\n  \"shipping_ward_id\": 1,\n  \"shipping_ward_name\": \"Dich Vong\",\n  \"payment_method\": \"momo\",\n  \"notes\": \"API smoke\"\n}"}, "url": {"raw":"{{base_url}}/checkout","host":["{{base_url}}"],"path":["checkout"]} }, "event":[{"listen":"test","script":{"exec":["let j=pm.response.json(); if(j.data && j.data.order){ pm.environment.set('orderId', j.data.order.id);} "],"type":"text/javascript"}}] },
+
+    { "name": "Orders - List", "request": { "method":"GET", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/orders","host":["{{base_url}}"],"path":["orders"]} } },
+    { "name": "Orders - Show", "request": { "method":"GET", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/orders/{{orderId}}","host":["{{base_url}}"],"path":["orders","{{orderId}}"]} } },
+    { "name": "Payment - MoMo", "request": { "method":"POST", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/payment/momo/{{orderId}}","host":["{{base_url}}"],"path":["payment","momo","{{orderId}}"]} } },
+    { "name": "Orders - Status", "request": { "method":"GET", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/orders/{{orderId}}/status","host":["{{base_url}}"],"path":["orders","{{orderId}}","status"]} } },
+    { "name": "Orders - Cancel", "request": { "method":"POST", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/orders/{{orderId}}/cancel","host":["{{base_url}}"],"path":["orders","{{orderId}}","cancel"]} } },
+
+    { "name": "Inventory - List (admin)", "request": { "method":"GET", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/inventory","host":["{{base_url}}"],"path":["inventory"]} } },
+    { "name": "Inventory - Add Stock (admin)", "request": { "method":"POST", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"} ], "body": {"mode":"raw","raw":"{\n  \"quantity\": 1,\n  \"notes\": \"add stock\"\n}"}, "url": {"raw":"{{base_url}}/inventory/{{productId}}/add-stock","host":["{{base_url}}"],"path":["inventory","{{productId}}","add-stock"]} } },
+    { "name": "Inventory - History (admin)", "request": { "method":"GET", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/inventory/history?per_page=5","host":["{{base_url}}"],"path":["inventory","history"],"query":[{"key":"per_page","value":"5"}]} } },
+
+    { "name": "User Mgmt - Show (admin)", "request": { "method":"GET", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/users/{{meId}}","host":["{{base_url}}"],"path":["users","{{meId}}"]} } },
+
+    { "name": "Chat - Send", "request": { "method":"POST", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"} ], "body": {"mode":"raw","raw":"{\n  \"receiver_id\": {{meId}},\n  \"message\": \"Ping\"\n}"}, "url": {"raw":"{{base_url}}/chat/send","host":["{{base_url}}"],"path":["chat","send"]} } },
+    { "name": "Chat - History", "request": { "method":"GET", "header":[ {"key":"Authorization","value":"Bearer {{token}}"},{"key":"Accept","value":"application/json"} ], "url": {"raw":"{{base_url}}/chat/history/{{meId}}","host":["{{base_url}}"],"path":["chat","history","{{meId}}"]} } }
+
+  ]
+}
+
+
