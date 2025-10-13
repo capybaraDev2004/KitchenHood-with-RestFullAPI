@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\UserManagementController;
 use App\Http\Controllers\Api\InventoryController as ApiInventoryController;
 use App\Http\Controllers\Api\ChatApiController;
 use App\Http\Controllers\Api\ReportController;
+use App\Http\Controllers\Api\ChatbotController as ApiChatbotController;
 
 /*
 |--------------------------------------------------------------------------
@@ -53,6 +54,9 @@ Route::prefix('v1')->group(function () {
 
     // Public FAQs
     Route::get('/faqs', [ApiFaqController::class, 'index']);
+
+    // Chatbot (public)
+    Route::post('/chatbot/message', [ApiChatbotController::class, 'message']);
     
     // Public review routes
     Route::get('/products/{productId}/reviews', [ReviewController::class, 'index']);

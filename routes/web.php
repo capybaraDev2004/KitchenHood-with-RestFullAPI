@@ -81,6 +81,15 @@ Route::get('/auth/google/callback', [SocialAuthController::class, 'handleGoogleC
 // Facebook OAuth
 Route::get('/auth/facebook/redirect', [SocialAuthController::class, 'redirectToFacebook'])->name('auth.facebook.redirect');
 Route::get('/auth/facebook/callback', [SocialAuthController::class, 'handleFacebookCallback'])->name('auth.facebook.callback');
+// Debug Facebook OAuth config/redirect
+Route::get('/debug/facebook', function() {
+    return response()->json([
+        'redirect_config' => config('services.facebook.redirect'),
+        'env_FACEBOOK_REDIRECT_URI' => env('FACEBOOK_REDIRECT_URI'),
+        'env_APP_URL' => env('APP_URL'),
+        'expected_callback' => url('/auth/facebook/callback'),
+    ]);
+});
 // Routes công khai - không cần đăng nhập
 Route::get('/', function () {
     // Lấy sản phẩm mới nhất để hiển thị trên trang chủ

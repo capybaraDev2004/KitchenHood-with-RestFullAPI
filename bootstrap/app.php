@@ -21,6 +21,10 @@ return Application::configure(basePath: dirname(__DIR__))
             ->appendOutputTo(storage_path('logs/schedule-ghn-sync.log'));
     })
     ->withMiddleware(function (Middleware $middleware): void {
+        // Tin cậy proxy (ngrok, load balancer) để Laravel đọc scheme https qua X-Forwarded-Proto
+        // HEADER_X_FORWARDED_ALL không sẵn trong kiểu string ở đây, dùng bitmask phổ biến 0x3F tương đương ALL
+        $middleware->trustProxies(at: '*', headers: 0x3F);
+
         // Đăng ký middleware
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,

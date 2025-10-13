@@ -209,3 +209,8 @@ php artisan migrate:fresh --seed
   npm cache clean --force
   npm install
   ```
+
+khai báo variable để test:
+base_url:  http://127.0.0.1:8000/api/v1
+token: 9dfa5389b963d3eae037cda9c84af515892bbb55057892747cd55abee3a5ba39
+chạy để test với facebook: ngrok http 8000

@@ -46,7 +46,8 @@ return [
     'facebook' => [
         'client_id' => env('FACEBOOK_CLIENT_ID'),
         'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
-        'redirect' => env('FACEBOOK_REDIRECT_URI', 'http://127.0.0.1:8000/auth/facebook/callback'),
+        // Ưu tiên FACEBOOK_REDIRECT_URI; nếu không có, ghép từ PUBLIC_URL/APP_URL + callback path
+        'redirect' => env('FACEBOOK_REDIRECT_URI', rtrim(env('PUBLIC_URL', env('APP_URL', 'http://127.0.0.1:8000')), '/') . '/auth/facebook/callback'),
     ],
 
     // GHN API Configuration
@@ -56,5 +57,15 @@ return [
         'shop_id' => env('GHN_SHOP_ID'),
         'from_district_id' => env('GHN_FROM_DISTRICT_ID'),
         'from_ward_code' => env('GHN_FROM_WARD_CODE'),
+    ],
+    
+    // Google AI Studio (Generative Language API for Gemini)
+    'google_ai' => [
+        'api_key' => env('GOOGLE_API_KEY'),
+        'model' => env('GOOGLE_AI_MODEL', 'gemini-1.5-flash'),
+        // Bật/tắt kiểm tra chứng chỉ SSL (DEV có thể đặt false để tránh lỗi cURL 60)
+        'verify_ssl' => env('GOOGLE_AI_VERIFY_SSL', true),
+        // Nếu muốn chỉ định CA bundle cụ thể: đặt đường dẫn tuyệt đối tới cacert.pem
+        'ca_bundle' => env('GOOGLE_AI_CA_BUNDLE'),
     ],
 ];

@@ -138,12 +138,12 @@
                                         <span class="user-info">
                                             <span class="qa-avatar">
                                                 @if($question->user?->avatar)
-                                                    <img src="{{ $question->user->avatar_url }}" alt="{{ $question->user->name }}" class="qa-avatar-img">
+                                                    <img src="{{ $question->user->avatar_url }}" alt="{{ $question->user?->name ?? 'Người dùng' }}" class="qa-avatar-img">
                                                 @else
-                                                    <span class="qa-avatar-initial">{{ mb_strtoupper(mb_substr($question->user->name, 0, 1, 'UTF-8'), 'UTF-8') }}</span>
+                                                    <span class="qa-avatar-initial">{{ mb_strtoupper(mb_substr($question->user?->name ?? 'U', 0, 1, 'UTF-8'), 'UTF-8') }}</span>
                                                 @endif
                                             </span>
-                                            {{ $question->user->name }}
+                                            {{ $question->user?->name ?? 'Người dùng không xác định' }}
                                         </span>
                                         <span class="date-info">
                                             <i class="fas fa-clock"></i>
@@ -188,16 +188,16 @@
                                                 <div class="d-flex align-items-start gap-3">
                                                     <span class="qa-avatar qa-avatar-admin">
                                                         @if($answer->user?->avatar)
-                                                            <img src="{{ $answer->user->avatar_url }}" alt="{{ $answer->user->name }}" class="qa-avatar-img">
+                                                            <img src="{{ $answer->user->avatar_url }}" alt="{{ $answer->user?->name ?? 'Admin' }}" class="qa-avatar-img">
                                                         @else
-                                                            <span class="qa-avatar-initial">{{ mb_strtoupper(mb_substr($answer->user->name, 0, 1, 'UTF-8'), 'UTF-8') }}</span>
+                                                            <span class="qa-avatar-initial">{{ mb_strtoupper(mb_substr($answer->user?->name ?? 'A', 0, 1, 'UTF-8'), 'UTF-8') }}</span>
                                                         @endif
                                                     </span>
                                                     <div class="answer-content flex-grow-1">
                                                         <p>{{ $answer->content }}</p>
                                                         <div class="answer-meta">
                                                             <span class="answer-author">
-                                                                {{ $answer->user->name }} (Admin)
+                                                                {{ $answer->user?->name ?? 'Admin' }} (Admin)
                                                             </span>
                                                             <span class="answer-date">
                                                                 <i class="fas fa-clock"></i>

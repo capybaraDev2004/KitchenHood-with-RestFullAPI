@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Gate;
 
 class QuestionAnswerController extends Controller
 {
@@ -18,7 +19,9 @@ class QuestionAnswerController extends Controller
     {
         try {
             // Lấy tất cả câu hỏi với answers, sắp xếp theo thời gian mới nhất
+            // Chỉ lấy những câu hỏi có user hợp lệ
             $questions = Question::with(['user', 'answers.user'])
+                ->whereHas('user') // Chỉ lấy câu hỏi có user tồn tại
                 ->orderBy('created_at', 'desc')
                 ->paginate(10);
 
@@ -109,7 +112,7 @@ class QuestionAnswerController extends Controller
      */
     public function update(Request $request, Question $question)
     {
-        $this->authorize('update', $question);
+        Gate::authorize('update', $question);
 
         $validated = $request->validate([
             'title' => 'required|string|min:5|max:255',

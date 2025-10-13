@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Pagination\Paginator;
 use App\Models\Cart;
 use App\Models\CartItem;
@@ -24,6 +25,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Nếu PUBLIC_URL/APP_URL là https thì ép toàn bộ route/generator dùng https
+        $root = env('PUBLIC_URL', env('APP_URL'));
+        if ($root) {
+            URL::forceRootUrl($root);
+            if (str_starts_with($root, 'https://')) {
+                URL::forceScheme('https');
+            }
+        }
+
         Paginator::useBootstrapFive();
 
         // View composer: hiển thị số lượng sản phẩm trong giỏ theo user
